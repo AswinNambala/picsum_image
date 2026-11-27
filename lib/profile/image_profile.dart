@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:picsum_image/controller/pic_controller.dart';
 import 'package:picsum_image/core/app_theme.dart';
 import 'package:picsum_image/models/pic_model.dart';
 
@@ -29,7 +28,6 @@ class ImageProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<PicController>();
     final cardWidth = MediaQuery.of(context).size.width * 0.72;
     final category = _categories[_idx];
 
