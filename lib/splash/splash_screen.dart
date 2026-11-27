@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:picsum_image/home/home_screen.dart';
 
@@ -27,9 +28,9 @@ class _SplashScreenState extends State<SplashScreen>
     // Navigate after 3 seconds
     _navigationTimer = Timer(const Duration(seconds: 3), () {
       if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
-      );
+      Navigator.of(
+        context,
+      ).pushReplacement(MaterialPageRoute(builder: (_) => const HomeScreen()));
     });
   }
 
@@ -50,11 +51,7 @@ class _SplashScreenState extends State<SplashScreen>
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF4C68E8), // Top periwinkle-blue
-              Color(0xFF5A52E8), // Mid indigo-violet
-              Color(0xFF6935E5), // Bottom deep purple
-            ],
+            colors: [Color(0xFF4C68E8), Color(0xFF5A52E8), Color(0xFF6935E5)],
             stops: [0.0, 0.5, 1.0],
           ),
         ),
@@ -63,51 +60,6 @@ class _SplashScreenState extends State<SplashScreen>
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Column(
               children: [
-                const SizedBox(height: 12),
-                // Top-right version pill ("• v2.4 Ready")
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.12),
-                        width: 1,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 6,
-                          height: 6,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF5EF2D6),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        const Text(
-                          'v2.4 Ready',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 0.2,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                const Spacer(flex: 3),
-
                 // Center App Icon with translucent outer frame & soft glow
                 Container(
                   padding: const EdgeInsets.all(10),
@@ -219,7 +171,9 @@ class _SplashScreenState extends State<SplashScreen>
                             return CircularProgressIndicator(
                               value: _loaderController.value,
                               strokeWidth: 2.5,
-                              backgroundColor: Colors.white.withValues(alpha: 0.22),
+                              backgroundColor: Colors.white.withValues(
+                                alpha: 0.22,
+                              ),
                               valueColor: const AlwaysStoppedAnimation<Color>(
                                 Color(0xFF63F5DF),
                               ),
