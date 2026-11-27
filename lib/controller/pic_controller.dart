@@ -7,7 +7,6 @@ import 'package:http/http.dart' as http;
 class PicController extends GetxController {
   final pics = <PicModel>[].obs;
   final isLoading = false.obs;
-  final likedIds = <String>{}.obs;
   final isGrid = false.obs;
   final errorMessage = ''.obs;
   final searchQuery = ''.obs;
@@ -47,8 +46,5 @@ class PicController extends GetxController {
 
   void toggleView() => isGrid.value = !isGrid.value;
   void onSearch(String value) => searchQuery.value = value;
-  void toggleLike(String id) {
-    if (!likedIds.remove(id)) likedIds.add(id);
-  }
   void setGridView(bool value) => isGrid.value = value;
 }

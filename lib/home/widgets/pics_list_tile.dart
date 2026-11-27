@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:picsum_image/controller/pic_controller.dart';
 import 'package:picsum_image/core/app_theme.dart';
 import 'package:picsum_image/models/pic_model.dart';
 
@@ -13,8 +10,6 @@ class PicListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<PicController>();
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -176,39 +171,6 @@ class PicListTile extends StatelessWidget {
                       ],
                     ),
                   ),
-                  IconButton(
-                    onPressed: () {
-                      Clipboard.setData(ClipboardData(text: pic.imageUrl));
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('URL copied'),
-                          duration: Duration(seconds: 1),
-                        ),
-                      );
-                    },
-                    icon: const Icon(
-                      Icons.copy_rounded,
-                      size: 18,
-                      color: kTextMuted,
-                    ),
-                    constraints: const BoxConstraints(),
-                    padding: const EdgeInsets.all(6),
-                  ),
-                  Obx(() {
-                    final isLiked = controller.likedIds.contains(pic.id);
-                    return IconButton(
-                      onPressed: () => controller.toggleLike(pic.id),
-                      icon: Icon(
-                        isLiked
-                            ? Icons.favorite_rounded
-                            : Icons.favorite_border_rounded,
-                        size: 19,
-                        color: isLiked ? kPrimaryPurple : kTextMuted,
-                      ),
-                      constraints: const BoxConstraints(),
-                      padding: const EdgeInsets.all(6),
-                    );
-                  }),
                 ],
               ),
             ),

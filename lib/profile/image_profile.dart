@@ -58,7 +58,7 @@ class ImageProfileScreen extends StatelessWidget {
                 child: Image.asset(
                   'assets/images/app_logo.png',
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const Icon(
+                  errorBuilder: (_, _, _) => const Icon(
                     Icons.photo_camera_rounded,
                     color: Colors.white,
                     size: 18,
@@ -134,7 +134,7 @@ class ImageProfileScreen extends StatelessWidget {
                                 ),
                               );
                             },
-                            errorBuilder: (_, __, ___) => Container(
+                            errorBuilder: (_, _, _) => Container(
                               color: kPlaceholder,
                               child: const Icon(
                                 Icons.image_outlined,
@@ -176,35 +176,6 @@ class ImageProfileScreen extends StatelessWidget {
                                 ],
                               ),
                             ),
-                          ),
-                          // Like button
-                          Positioned(
-                            bottom: 12,
-                            right: 12,
-                            child: Obx(() {
-                              final isLiked =
-                                  controller.likedIds.contains(pic.id);
-                              return GestureDetector(
-                                onTap: () => controller.toggleLike(pic.id),
-                                child: Container(
-                                  width: 34,
-                                  height: 34,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.92),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(
-                                    isLiked
-                                        ? Icons.favorite_rounded
-                                        : Icons.favorite_border_rounded,
-                                    size: 18,
-                                    color: isLiked
-                                        ? kPrimaryPurple
-                                        : kTextDark,
-                                  ),
-                                ),
-                              );
-                            }),
                           ),
                         ],
                       ),

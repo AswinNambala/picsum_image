@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:picsum_image/controller/pic_controller.dart';
 import 'package:picsum_image/core/app_theme.dart';
 import 'package:picsum_image/models/pic_model.dart';
 
@@ -12,7 +10,6 @@ class PicGridTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<PicController>();
 
     return GestureDetector(
       onTap: onTap,
@@ -85,31 +82,6 @@ class PicGridTile extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
-                    Positioned(
-                      top: 8,
-                      right: 8,
-                      child: Obx(() {
-                        final isLiked = controller.likedIds.contains(pic.id);
-                        return GestureDetector(
-                          onTap: () => controller.toggleLike(pic.id),
-                          child: Container(
-                            width: 26,
-                            height: 26,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.9),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              isLiked
-                                  ? Icons.favorite_rounded
-                                  : Icons.favorite_border_rounded,
-                              size: 14,
-                              color: isLiked ? kPrimaryPurple : kTextDark,
-                            ),
-                          ),
-                        );
-                      }),
                     ),
                   ],
                 ),
